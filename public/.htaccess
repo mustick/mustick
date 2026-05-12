@@ -1,0 +1,21 @@
+
+# 允许访问 public 目录
+&lt;IfModule mod_authz_core.c&gt;
+    Require all granted
+&lt;/IfModule&gt;
+&lt;IfModule !mod_authz_core.c&gt;
+    Order allow,deny
+    Allow from all
+&lt;/IfModule&gt;
+
+# 保护上传目录 - 禁止执行 PHP
+&lt;FilesMatch "\.php$"&gt;
+    &lt;IfModule mod_authz_core.c&gt;
+        Require all denied
+    &lt;/IfModule&gt;
+    &lt;IfModule !mod_authz_core.c&gt;
+        Order allow,deny
+        Deny from all
+    &lt;/IfModule&gt;
+&lt;/FilesMatch&gt;
+
